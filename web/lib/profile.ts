@@ -46,8 +46,7 @@ export const profile: Profile = {
   },
   tagline:
     "Senior full-stack — *React*, *TypeScript*, *Next.js* up front and *Python* / *FastAPI* behind. " +
-    "I've shipped at **Apple** via AKQA & Level Studios, **Smartsheet**, **Amperity**, and **Uptime.com**, " +
-    "and I write code with Claude as a co-author, not a tool.",
+    "I've shipped at **Apple** via AKQA & Level Studios, **Smartsheet**, **Amperity**, and **Uptime.com**.",
   meta: [
     { key: "role", value: "Senior FE Engineer Lead" },
     { key: "currently", value: "shipping software" },
