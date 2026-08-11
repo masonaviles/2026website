@@ -30,7 +30,8 @@ export interface WorkEntry {
   id: string;
   company: string;
   role: string;
-  dates: string;
+  /** Tenure length, e.g. "3 yrs 1 mo". No absolute dates by design. */
+  duration: string;
   location?: string;
   accent: Accent;
   /** Headline takeaway — one sentence. */
@@ -50,7 +51,7 @@ export const WORK: WorkEntry[] = [
     id: "akqa-apple",
     company: "AKQA Group (Apple account)",
     role: "Software Engineer Lead",
-    dates: "Mar 2025 – Mar 2026",
+    duration: "1 yr",
     location: "Remote",
     accent: "apple-glass",
     current: true,
@@ -70,7 +71,7 @@ export const WORK: WorkEntry[] = [
     id: "aleut-federal",
     company: "Aleut Federal",
     role: "Senior Frontend Drupal Engineer",
-    dates: "Sep 2024 – Mar 2025",
+    duration: "6 mos",
     location: "Remote",
     accent: "federal-navy",
     summary:
@@ -87,7 +88,7 @@ export const WORK: WorkEntry[] = [
     id: "level-apple",
     company: "Level Studios (Apple) · Uptime.com",
     role: "Senior Frontend Software Engineer",
-    dates: "Aug 2021 – Sep 2024",
+    duration: "3 yrs 1 mo",
     location: "Cupertino, CA",
     accent: "apple-glass",
     summary:
@@ -107,7 +108,7 @@ export const WORK: WorkEntry[] = [
     id: "thinkful",
     company: "Thinkful",
     role: "Senior Frontend React Engineer Instructor",
-    dates: "Jul 2023 – Jan 2024",
+    duration: "6 mos",
     accent: "thinkful-orange",
     summary:
       "Mentored cohorts of up to 20 students per cohort in modern frontend development. ES6+, component architecture, state management, async workflows.",
@@ -122,7 +123,7 @@ export const WORK: WorkEntry[] = [
     id: "code-fellows",
     company: "Code Fellows",
     role: "JavaScript & React Instructor",
-    dates: "May 2014 – Oct 2014 · Apr 2020 – Aug 2021",
+    duration: "1 yr 9 mos across 2 stints",
     location: "Seattle, WA",
     accent: "fellows-purple",
     summary:
@@ -137,7 +138,7 @@ export const WORK: WorkEntry[] = [
     id: "amperity",
     company: "Amperity",
     role: "Frontend CMS / PHP Web Engineer & Manager",
-    dates: "Feb 2019 – Apr 2020",
+    duration: "1 yr 2 mos",
     location: "Seattle, WA",
     accent: "amperity-warm",
     summary:
@@ -160,7 +161,7 @@ export const WORK: WorkEntry[] = [
     id: "smartsheet",
     company: "Smartsheet",
     role: "Frontend Drupal Software Engineer",
-    dates: "Sep 2014 – Feb 2019",
+    duration: "4 yrs 5 mos",
     location: "Bellevue, WA",
     accent: "smartsheet-green",
     summary:

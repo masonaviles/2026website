@@ -21,7 +21,7 @@ export function Chapter({ entry }: { entry: WorkEntry }) {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute">
             <span style={{ color: "var(--chapter-fg)" }}>●</span>{" "}
-            {entry.dates}
+            {entry.duration}
             {entry.location ? ` · ${entry.location}` : null}
             {entry.current ? (
               <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-stroke px-1.5 py-px text-[10px] text-accent">
