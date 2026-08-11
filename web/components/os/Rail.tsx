@@ -18,15 +18,24 @@ interface WorkspaceItem {
   badge?: { text: string; tone: "accent" | "accent-2" };
 }
 
-const WORKSPACE: WorkspaceItem[] = [
-  { label: "~/profile", href: "/", badge: { text: "main", tone: "accent" } },
-  { label: "~/work", href: "/work" },
-  { label: "~/projects", href: "/projects" },
-  { label: "~/blog", href: "/blog", badge: { text: "3", tone: "accent-2" } },
-  { label: "~/system", href: "/system" },
-  { label: "~/playground", href: "/playground" },
-  { label: "~/contact", href: "/contact" },
-];
+function workspace(postCount: number): WorkspaceItem[] {
+  return [
+    { label: "~/profile", href: "/", badge: { text: "main", tone: "accent" } },
+    { label: "~/work", href: "/work" },
+    { label: "~/projects", href: "/projects" },
+    {
+      label: "~/blog",
+      href: "/blog",
+      // Live count — the badge tracks content/blog/*.mdx, never a literal.
+      ...(postCount > 0
+        ? { badge: { text: String(postCount), tone: "accent-2" as const } }
+        : {}),
+    },
+    { label: "~/system", href: "/system" },
+    { label: "~/playground", href: "/playground" },
+    { label: "~/contact", href: "/contact" },
+  ];
+}
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -44,8 +53,9 @@ function isActive(pathname: string, href: string) {
  */
 const MAX_RAIL_ROWS = 3;
 
-export function Rail() {
+export function Rail({ postCount }: { postCount: number }) {
   const pathname = usePathname() ?? "/";
+  const WORKSPACE = workspace(postCount);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showAllAchievements, setShowAllAchievements] = useState(false);
   const achievementState = useAchievements();

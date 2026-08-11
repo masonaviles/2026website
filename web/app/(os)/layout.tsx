@@ -31,7 +31,7 @@ export default async function OsLayout({
         <TopBar />
         <Tabs />
         <div className="grid min-h-0 grid-cols-1 lg:grid-cols-[240px_1fr]">
-          <Rail />
+          <Rail postCount={posts.length} />
           <main
             className="scrollbar-themed overflow-auto"
             style={{ background: "var(--editor-grad)" }}
