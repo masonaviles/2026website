@@ -23,6 +23,9 @@ export async function generateMetadata({
   return {
     title: `${post.meta.title} · mason.os`,
     description: post.meta.description,
+    ...(post.meta.canonical
+      ? { alternates: { canonical: post.meta.canonical } }
+      : {}),
     openGraph: {
       title: post.meta.title,
       description: post.meta.description,

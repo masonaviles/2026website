@@ -1,0 +1,120 @@
+---
+title: "Mastering JavaScript Conditionals"
+description: "JavaScript conditionals are fundamental building blocks that allow you to perform different actions based on varying conditions."
+date: "2024-03-20"
+tags: ["javascript", "engineering"]
+canonical: "https://medium.com/@mason.aviles.dev/mastering-javascript-conditionals-8a20c4be435d"
+---
+
+<Figure src="/blog/mastering-javascript-conditionals/0.png" width="1024" height="683" alt="" caption="midjourney + me" />
+
+JavaScript conditionals are fundamental building blocks that allow you to perform different actions based on varying conditions. These structures test an expression to determine its truthiness, enabling your programs to make decisions and execute code accordingly. This post delves into the basics of conditional statements in JavaScript, introduces additional concepts, and provides best practices and common use cases.
+
+## The Core of JavaScript Conditionals
+
+## If Statement
+
+An if statement evaluates an expression enclosed in parentheses. If the expression is truthy, the code within its block executes.
+
+```js
+const isMailSent = true;
+
+if (isMailSent) {
+  console.log('Mail sent to recipient 💌');
+}
+```
+
+Output: Mail sent to recipient 💌
+
+## Else Statement
+
+An else block complements an if statement by executing its code when the if condition evaluates to falsy.
+
+```js
+const isTaskCompleted = false;
+
+if (isTaskCompleted) {
+  console.log('Task completed');
+} else {
+  console.log('Task incomplete');
+}
+```
+
+## Else If Statement
+
+Use else if to specify a new condition if the previous condition is false. It's useful for checking multiple conditions.
+
+```js
+let time = 15;
+let greeting;
+
+if (time < 10) {
+  greeting = 'Good morning 🌄';
+} else if (time < 20) {
+  greeting = 'Good day 🌁';
+} else {
+  greeting = 'Good evening 🌉';
+}
+console.log(greeting); // Outputs: Good day 🌁
+```
+
+## Beyond the Basics: Switch and Ternary Operators
+
+## Switch Statement
+
+A switch statement compares a value against multiple possible matches and executes the corresponding code block.
+
+```js
+let role = 'admin';
+
+switch (role) {
+  case 'admin':
+    console.log('Show admin dashboard');
+    break;
+  case 'user':
+    console.log('Show user dashboard');
+    break;
+  default:
+    console.log('Access denied');
+    break;
+}
+```
+
+## Ternary Operator
+
+The ternary (conditional) operator is a shortcut for the if-else statement, which is especially handy for assigning values based on a condition.
+
+```js
+const age = 19;
+const canVote = age >= 18 ? 'Yes' : 'No';
+console.log(canVote); // Outputs: Yes
+```
+
+## Incorporating Logical Operators
+
+Logical operators (&&, ||, !) can be used within conditional statements to combine conditions, adding flexibility to your conditionals.
+
+```js
+const isLoggedIn = true;
+const hasSubscription = false;
+
+if (isLoggedIn && hasSubscription) {
+  console.log('Welcome to premium content');
+} else {
+  console.log('Please subscribe to view premium content');
+}
+```
+
+## Best Practices and Common Use Cases
+
+- Use Strict Equality (===) for Comparisons: To avoid unexpected type coercion, always use strict equality when comparing values in conditionals.
+- Leverage Ternary Operators for Simple Conditions: For simple if-else conditions, consider using the ternary operator for concise code.
+- Readable Conditions: Write conditions that are easy to understand. If a condition is complex, consider breaking it down or using variables to explain the condition.
+
+## Common Use Cases
+
+- User Authentication: Implement conditionals to check if a user is logged in and has the correct permissions.
+- Form Validations: Use conditionals to ensure that user input meets certain criteria before submitting a form.
+- Feature Toggling: Dynamically enable or disable features in your application based on certain conditions, such as user roles or subscription status.
+
+In conclusion, understanding and utilizing JavaScript conditionals effectively allows you to write dynamic, responsive, and interactive web applications. By mastering the different forms of conditionals and incorporating best practices, you can ensure your code is not only functional but also clean and maintainable.

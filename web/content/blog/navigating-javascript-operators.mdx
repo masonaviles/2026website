@@ -1,0 +1,152 @@
+---
+title: "Navigating JavaScript Operators"
+description: "JavaScript operators are the building blocks that perform operations on operands (values or variables) and return a result."
+date: "2024-03-15"
+tags: ["engineering", "javascript"]
+canonical: "https://medium.com/@mason.aviles.dev/navigating-javascript-operators-3caf7a8364ee"
+---
+
+<Figure src="/blog/navigating-javascript-operators/0.png" width="1024" height="683" alt="" caption="midjourney + me" />
+
+JavaScript operators are the building blocks that perform operations on operands (values or variables) and return a result. From basic arithmetic to complex conditionals, operators are essential for creating dynamic and interactive web applications. This blog post delves into various types of operators in JavaScript, introduces some that might have been overlooked, and provides practical examples, best practices, and common use cases.
+
+## Assigning Values with Assignment Operators
+
+Assignment operators are fundamental in JavaScript, allowing you to assign values to variables. The basic assignment operator is the equals sign (=), but there are others that perform an operation and assignment in one step.
+
+## Example:
+
+```js
+let x = 42; // Assigns the value 42 to x
+```
+
+## Performing Calculations with Arithmetic Operators
+
+Arithmetic operators enable you to perform mathematical calculations. They include:
+
+- + (Addition/Concatenation)
+- - (Subtraction)
+- * (Multiplication)
+- / (Division)
+- % (Modulo)
+- ** (Exponentiation)
+- ++ (Increment)
+- -- (Decrement)
+
+## Example:
+
+```js
+let sum = 5 + 5; // 10
+let difference = 10 - 5; // 5
+let product = 5 * 10; // 50
+let quotient = 10 / 5; // 2
+let remainder = 10 % 3; // 1
+```
+
+## Streamlining with Other Assignment Operators
+
+Beyond the simple assignment operator, JavaScript provides operators that combine arithmetic and assignment:
+
+- +=
+- -=
+- *=
+- /=
+- %=
+- **=
+
+## Example:
+
+```js
+let number = 100;
+number += 10; // Adds 10, making it 110
+```
+
+## Making Comparisons with Comparison Operators
+
+Comparison operators compare two values and return a boolean (true or false):
+
+- == (Loose equality)
+- === (Strict equality)
+- != (Loose inequality)
+- !== (Strict inequality)
+- \> (Greater than)
+- \< (Less than)
+- \>= (Greater than or equal to)
+- \<= (Less than or equal to)
+
+## Example:
+
+```js
+let ten = '10';
+let tenNum = 10;
+console.log(ten == tenNum); // true (loose equality)
+console.log(ten === tenNum); // false (strict equality)
+```
+
+## Evaluating Conditions with Logical Operators
+
+Logical operators are used to combine multiple boolean expressions:
+
+- && (AND)
+- || (OR)
+- ! (NOT)
+
+## Example:
+
+```js
+const isAdult = true;
+const hasPermission = true;
+let canEnter = isAdult && hasPermission; // true
+```
+
+## Unary and Ternary Operators: Beyond the Basics
+
+Unary operators operate on a single operand, while the ternary (conditional) operator takes three operands, making it unique among JavaScript operators.
+
+- Unary Example (typeof):
+
+```js
+console.log(typeof 'text'); // string
+```
+
+- Ternary Operator:
+
+```js
+let age = 18;
+let canVote = age >= 18 ? 'Yes' : 'No';
+console.log(canVote); // Yes
+```
+
+## Introducing the Nullish Coalescing Operator (??)
+
+One important operator not previously mentioned is the nullish coalescing operator (??). It returns the right-hand operand when the left-hand operand is null or undefined, otherwise, it returns the left-hand operand.
+
+## Example:
+
+```js
+let userColor = null;
+let defaultColor = 'blue';
+console.log(userColor ?? defaultColor); // blue
+```
+
+## Best Practices and Common Use Cases
+
+## Use Strict Equality Operators
+
+Prefer === and !== over == and != to avoid unexpected type coercion.
+
+## Utilize Ternary Operators for Simple Conditions
+
+Ternary operators are great for simple conditional assignments but avoid overusing them as they can reduce readability for complex conditions.
+
+## Employ Nullish Coalescing for Default Values
+
+Use ?? to assign default values when dealing with null or undefined, providing a clearer intent than ||, which also considers falsy values like 0 or ''.
+
+## Common Use Cases
+
+- Form Validation: Using comparison and logical operators to ensure user input meets certain criteria.
+- Feature Toggling: Employing ternary or logical operators to enable or disable features dynamically.
+- Dynamic Class Assignment: Using template literals with ternary operators to assign CSS classes based on conditions.
+
+Operators in JavaScript are powerful tools that enable developers to perform various operations efficiently. By understanding and effectively using these operators, you can write more concise, readable
