@@ -42,8 +42,6 @@ export interface WorkEntry {
   metrics?: Metric[];
   /** Tech stack tags, lowercase. */
   stack: string[];
-  /** True for the role currently held. */
-  current?: boolean;
 }
 
 export const WORK: WorkEntry[] = [
@@ -54,7 +52,6 @@ export const WORK: WorkEntry[] = [
     duration: "1 yr",
     location: "Remote",
     accent: "apple-glass",
-    current: true,
     summary:
       "Frontend architecture lead for Apple. Architected internal React applications and prototype tools from scaffolding through delivery, led the email engineering team, and shipped commerce upsell + recommendation work across Shopify and custom platforms.",
     bullets: [

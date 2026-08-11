@@ -23,11 +23,6 @@ export function Chapter({ entry }: { entry: WorkEntry }) {
             <span style={{ color: "var(--chapter-fg)" }}>●</span>{" "}
             {entry.duration}
             {entry.location ? ` · ${entry.location}` : null}
-            {entry.current ? (
-              <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-stroke px-1.5 py-px text-[10px] text-accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" /> current
-              </span>
-            ) : null}
           </h2>
         </div>
         <h3 className="text-xl font-semibold tracking-tight text-ink">
