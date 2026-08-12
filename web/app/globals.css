@@ -27,6 +27,8 @@
     0 0 0 1px rgba(255, 255, 255, 0.02);
   --topbar-grad: linear-gradient(180deg, #15161e, #101118);
   --editor-grad: linear-gradient(180deg, #0f1017 0%, #0c0d13 100%);
+  --editor-ambient-band: rgba(124, 247, 196, 0.075);
+  --editor-ambient-line: rgba(98, 214, 248, 0.07);
   --rail-bg: #0d0e15;
   --tabs-bg: var(--bg);
   --term-bg: #0a0b11;
@@ -72,6 +74,8 @@
     0 0 0 1px rgba(15, 15, 20, 0.02);
   --topbar-grad: linear-gradient(180deg, #fbfaf5, #f0efe9);
   --editor-grad: linear-gradient(180deg, #fbfaf5 0%, #ffffff 100%);
+  --editor-ambient-band: rgba(15, 157, 110, 0.065);
+  --editor-ambient-line: rgba(9, 105, 218, 0.06);
   --rail-bg: #faf9f4;
   --tabs-bg: #ecebe4;
   --term-bg: #fbfaf5;
@@ -142,6 +146,58 @@ body::before {
   background-size: 32px 32px;
 }
 
+.os-editor {
+  position: relative;
+  isolation: isolate;
+  background: var(--editor-grad);
+}
+
+.os-editor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 38%,
+      var(--editor-ambient-band) 45%,
+      color-mix(in srgb, var(--accent-2) 4%, transparent) 50%,
+      transparent 58%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 84px,
+      var(--editor-ambient-line) 84px,
+      var(--editor-ambient-line) 85px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 72px,
+      var(--editor-ambient-line) 72px,
+      var(--editor-ambient-line) 73px
+    );
+  background-position:
+    -120% 0,
+    0 0,
+    0 0;
+  background-size:
+    220% 100%,
+    170px 170px,
+    170px 170px;
+  opacity: 0.9;
+  animation: editor-ambient 26s linear infinite;
+}
+
+.os-editor-content {
+  z-index: 1;
+}
+
 ::selection {
   background: var(--selection);
   color: var(--ink);
@@ -162,6 +218,21 @@ body::before {
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes editor-ambient {
+  from {
+    background-position:
+      -120% 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      120% 0,
+      170px 92px,
+      -92px 170px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

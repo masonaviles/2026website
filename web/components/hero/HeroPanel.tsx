@@ -5,11 +5,10 @@ import { Tagline } from "./Tagline";
 import { JsonBio } from "./JsonBio";
 import { IconLinks } from "./IconLinks";
 import { HeroCtas } from "./HeroCtas";
-import { GsapHeroSection } from "@/components/motion/GsapHeroSection";
 
 export function HeroPanel() {
   return (
-    <GsapHeroSection className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]">
+    <section className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]">
       {/* Left column */}
       <div>
         <div data-gsap-hero-item>
@@ -102,7 +101,7 @@ export function HeroPanel() {
           <AchievementsPanel allowReset />
         </div>
       </div>
-    </GsapHeroSection>
+    </section>
   );
 }
 
