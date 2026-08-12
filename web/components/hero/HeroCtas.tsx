@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Download, Mail } from "lucide-react";
-import { profile } from "@/lib/profile";
+import { ArrowRight, Mail } from "lucide-react";
 import { ContactDialog } from "@/components/contact/ContactDialog";
 import { emit } from "@/lib/achievements/events";
 
@@ -17,21 +16,6 @@ export function HeroCtas() {
   return (
     <>
       <div className="flex flex-wrap gap-2.5">
-        <a
-          href={profile.resumeUrl}
-          download
-          data-gsap-magnetic
-          data-gsap-strength="0.08"
-          onClick={() => emit({ type: "cta:resume" })}
-          className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-4 py-2.5 font-mono text-[13px] font-medium transition-transform hover:-translate-y-0.5"
-          style={{
-            color: "var(--btn-primary-ink)",
-            boxShadow: "var(--btn-primary-shadow)",
-          }}
-        >
-          <Download size={14} aria-hidden="true" />
-          ./resume.pdf
-        </a>
         <button
           type="button"
           data-cta="contact"
