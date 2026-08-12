@@ -12,6 +12,7 @@ export function SearchButton() {
       type="button"
       aria-label="Search"
       title="Search (⌘K)"
+      data-gsap-hover="icon"
       onClick={() => window.dispatchEvent(new Event("mason-os:open-palette"))}
       className="inline-grid h-[22px] w-[26px] place-items-center rounded-md text-ink-mute transition-colors hover:bg-panel-2 hover:text-ink"
     >

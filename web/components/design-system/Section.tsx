@@ -14,7 +14,12 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={clsx("scroll-mt-4", className)}>
+    <section
+      id={id}
+      data-gsap-card
+      data-gsap-hover="card"
+      className={clsx("scroll-mt-4", className)}
+    >
       <header className="mb-3 flex flex-col gap-1">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
           {title}

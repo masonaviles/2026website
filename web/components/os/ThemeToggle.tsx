@@ -43,6 +43,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       aria-pressed={isLight}
       title="Toggle theme"
+      data-gsap-hover="icon"
       className="inline-flex h-[22px] items-center gap-1.5 rounded-md px-2 font-mono text-[10px] text-ink-soft transition-colors hover:bg-panel-2 hover:text-ink"
     >
       <Icon size={14} aria-hidden="true" />

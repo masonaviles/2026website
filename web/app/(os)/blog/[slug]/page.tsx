@@ -57,7 +57,7 @@ export default async function PostPage({
   return (
     <Reader slug={post.slug} readingMinutes={post.readingMinutes}>
       <PostHeader meta={post.meta} readingMinutes={post.readingMinutes} />
-      <div className="prose prose-mason max-w-[70ch]">
+      <div data-gsap-card className="prose prose-mason max-w-[70ch]">
         <MDXRemote
           source={post.content}
           components={mdxComponents}

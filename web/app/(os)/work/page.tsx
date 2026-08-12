@@ -9,7 +9,7 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header className="mb-1">
+      <header data-gsap-route-item className="mb-1">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/work — 12+ years · 7 chapters
         </p>

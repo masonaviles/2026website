@@ -21,7 +21,7 @@ export default async function BlogIndex({
 
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header className="flex flex-col gap-2">
+      <header data-gsap-route-item className="flex flex-col gap-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/blog — {posts.length} {posts.length === 1 ? "post" : "posts"}
         </p>
@@ -44,7 +44,7 @@ export default async function BlogIndex({
       </header>
 
       {tags.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div data-gsap-route-item className="flex flex-wrap items-center gap-1.5">
           <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute">
             <TagIcon size={11} aria-hidden="true" />
             filter
@@ -79,7 +79,10 @@ export default async function BlogIndex({
       )}
 
       {filtered.length === 0 ? (
-        <p className="rounded-2xl border border-stroke bg-panel p-6 text-sm text-ink-soft">
+        <p
+          data-gsap-card
+          className="rounded-2xl border border-stroke bg-panel p-6 text-sm text-ink-soft"
+        >
           No posts {activeTag ? `tagged #${activeTag}` : "yet"}. Check back soon.
         </p>
       ) : (
@@ -88,6 +91,8 @@ export default async function BlogIndex({
             <li key={p.slug}>
               <Link
                 href={`/blog/${p.slug}`}
+                data-gsap-card
+                data-gsap-hover="card"
                 className="group flex flex-col gap-1.5 rounded-2xl border border-stroke bg-panel p-5 transition-all hover:-translate-y-0.5 hover:border-accent"
               >
                 <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-ink-mute">

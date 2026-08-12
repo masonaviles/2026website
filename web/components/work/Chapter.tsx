@@ -7,6 +7,8 @@ export function Chapter({ entry }: { entry: WorkEntry }) {
   return (
     <article
       data-chapter={entry.id}
+      data-gsap-card
+      data-gsap-hover="card"
       className="scroll-mt-6 rounded-2xl border border-stroke bg-panel p-6 transition-colors"
       style={
         {

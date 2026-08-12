@@ -3,6 +3,7 @@ import { StatusBarProgress } from "@/components/achievements/StatusBarProgress";
 export function StatusBar() {
   return (
     <footer
+      data-gsap-shell="status"
       className="flex items-center gap-2.5 overflow-x-auto border-t border-stroke px-3 font-mono text-[11px] text-ink-mute sm:gap-3.5 sm:px-3.5"
       style={{ background: "var(--status-grad)" }}
       role="status"

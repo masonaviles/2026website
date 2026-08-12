@@ -18,7 +18,7 @@ export const metadata = {
 export default function SystemPage() {
   return (
     <article className="flex flex-col gap-6 pb-8">
-      <header>
+      <header data-gsap-route-item>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/system — live
         </p>
@@ -64,7 +64,7 @@ export default function SystemPage() {
       <Section
         id="motion"
         title="05 · Motion primitives"
-        description="All motion respects prefers-reduced-motion globally. Hover/focus transitions stay under 200ms."
+        description="CSS handles tiny affordances; GSAP handles page reveals, OS overlays, progress movement, and magnetic pointer polish. All animation respects reduced motion."
       >
         <Motion />
       </Section>

@@ -11,9 +11,10 @@ export const metadata = {
 export default function AskPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header className="flex flex-col gap-3">
+      <header data-gsap-route-item className="flex flex-col gap-3">
         <Link
           href="/playground"
+          data-gsap-hover="nav"
           className="inline-flex w-fit items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute transition-colors hover:text-accent"
         >
           <ChevronLeft size={12} aria-hidden="true" />
@@ -27,9 +28,11 @@ export default function AskPage() {
         </p>
       </header>
 
-      <AskChat />
+      <div data-gsap-card>
+        <AskChat />
+      </div>
 
-      <details className="rounded-2xl border border-stroke bg-panel p-5 text-sm text-ink-soft">
+      <details data-gsap-card className="rounded-2xl border border-stroke bg-panel p-5 text-sm text-ink-soft">
         <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.08em] text-ink-mute">
           construction · how this works
         </summary>

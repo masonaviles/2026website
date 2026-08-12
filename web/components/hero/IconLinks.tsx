@@ -37,6 +37,7 @@ export function IconLinks() {
             rel={icon.external ? "noopener noreferrer" : undefined}
             title={icon.label}
             aria-label={icon.label}
+            data-gsap-hover="icon"
             className="inline-grid h-9 w-9 place-items-center rounded-lg border border-stroke bg-panel text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
           >
             <Icon size={16} />

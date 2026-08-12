@@ -2,6 +2,9 @@
 
 import clsx from "clsx";
 import { RotateCcw } from "lucide-react";
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/components/motion/gsap";
+import { prefersReducedMotion } from "@/components/motion/preferences";
 import {
   ACHIEVEMENTS,
   ACHIEVEMENT_IDS,
@@ -15,6 +18,8 @@ export function AchievementsPanel({
 }: {
   allowReset?: boolean;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
   const state = useAchievements();
   const unlockedSet = new Set(
     Object.keys(state.unlocked).filter((id) =>
@@ -25,8 +30,45 @@ export function AchievementsPanel({
   const total = ACHIEVEMENT_IDS.length;
   const percent = Math.round((count / total) * 100);
 
+  useGSAP(
+    () => {
+      const panel = panelRef.current;
+      const bar = barRef.current;
+      if (!panel || !bar) return;
+
+      if (prefersReducedMotion()) {
+        gsap.set(bar, { width: `${percent}%` });
+        return;
+      }
+
+      gsap.to(bar, {
+        duration: 0.62,
+        ease: "power3.out",
+        width: `${percent}%`,
+      });
+
+      const unlockedCells = gsap.utils.toArray<HTMLElement>(
+        '[data-achievement-unlocked="true"]',
+        panel,
+      );
+      gsap.fromTo(
+        unlockedCells,
+        { scale: 0.94 },
+        {
+          clearProps: "transform",
+          duration: 0.32,
+          ease: "back.out(1.8)",
+          scale: 1,
+          stagger: 0.018,
+        },
+      );
+    },
+    { dependencies: [percent], scope: panelRef },
+  );
+
   return (
     <div
+      ref={panelRef}
       className="rounded-[10px] border border-stroke bg-panel px-3.5 py-3"
       aria-label="Achievement progress"
     >
@@ -46,7 +88,8 @@ export function AchievementsPanel({
         aria-valuemax={100}
       >
         <span
-          className="block h-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-300"
+          ref={barRef}
+          className="block h-full bg-gradient-to-r from-accent to-accent-2"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -61,6 +104,8 @@ export function AchievementsPanel({
             <div
               key={id}
               title={`${def.label} — ${def.description}`}
+              data-achievement-unlocked={isUnlocked}
+              data-gsap-hover="chip"
               className={clsx(
                 "grid aspect-square place-items-center rounded-md border font-mono text-[11px] transition-colors",
                 isUnlocked ? "text-accent" : "border-stroke text-ink-mute",

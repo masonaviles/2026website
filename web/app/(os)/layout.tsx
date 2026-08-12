@@ -6,6 +6,8 @@ import { CommandPalette } from "@/components/os/CommandPalette";
 import { HelpCheatsheet } from "@/components/os/HelpCheatsheet";
 import { AppHooks } from "@/components/achievements/AppHooks";
 import { ToastQueue } from "@/components/achievements/ToastQueue";
+import { OsMotionFrame } from "@/components/motion/OsMotionFrame";
+import { GsapRouteTransition } from "@/components/motion/GsapRouteTransition";
 import { getAllPosts } from "@/lib/blog";
 
 export default async function OsLayout({
@@ -21,28 +23,23 @@ export default async function OsLayout({
 
   return (
     <>
-      <div
-        className="relative z-10 grid h-screen overflow-hidden border-stroke bg-bg-2 lg:m-4 lg:h-[calc(100vh-32px)] lg:rounded-xl lg:border"
-        style={{
-          gridTemplateRows: "36px auto 1fr 26px",
-          boxShadow: "var(--window-shadow)",
-        }}
-      >
+      <OsMotionFrame>
         <TopBar />
         <Tabs />
         <div className="grid min-h-0 grid-cols-1 lg:grid-cols-[240px_1fr]">
           <Rail postCount={posts.length} />
           <main
+            data-gsap-shell="main"
             className="scrollbar-themed overflow-auto"
             style={{ background: "var(--editor-grad)" }}
           >
             <div className="relative min-h-full px-4 py-5 sm:px-6 sm:py-6">
-              {children}
+              <GsapRouteTransition>{children}</GsapRouteTransition>
             </div>
           </main>
         </div>
         <StatusBar />
-      </div>
+      </OsMotionFrame>
       <AppHooks />
       <CommandPalette posts={paletteBlogLinks} />
       <HelpCheatsheet />

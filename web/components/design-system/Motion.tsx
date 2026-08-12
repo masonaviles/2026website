@@ -26,12 +26,26 @@ export function Motion() {
       <Row label="lift">
         <button
           type="button"
+          data-gsap-hover="chip"
           className="inline-flex items-center gap-2 rounded-lg border border-stroke bg-panel px-3 py-2 text-xs text-ink-soft transition-all duration-150 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
         >
           hover me
         </button>
         <span className="font-mono text-[11px] text-ink-mute">
           translate-y(-2px) · 150ms · used on icon links + cards
+        </span>
+      </Row>
+      <Row label="gsap">
+        <button
+          type="button"
+          data-gsap-magnetic
+          data-gsap-strength="0.08"
+          className="inline-flex items-center gap-2 rounded-lg border border-stroke bg-panel px-3 py-2 text-xs text-ink-soft transition-colors hover:border-accent hover:text-accent"
+        >
+          magnetic
+        </button>
+        <span className="font-mono text-[11px] text-ink-mute">
+          pointer-follow · elastic return · disabled for reduced motion
         </span>
       </Row>
       <Row label="focus ring">

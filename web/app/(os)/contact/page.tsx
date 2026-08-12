@@ -21,7 +21,7 @@ const LINKEDIN_URL = "https://linkedin.com/in/masonaviles";
 export default function ContactPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header>
+      <header data-gsap-route-item>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/contact — drop me a line
         </p>
@@ -34,7 +34,7 @@ export default function ContactPage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <div className="rounded-2xl border border-stroke bg-panel">
+        <div data-gsap-card className="rounded-2xl border border-stroke bg-panel">
           <div className="border-b border-stroke px-5 py-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-soft">
               ~/contact — new message
@@ -103,7 +103,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-stroke bg-panel">
+    <div data-gsap-card data-gsap-hover="card" className="rounded-2xl border border-stroke bg-panel">
       <div className="border-b border-stroke px-4 py-2.5">
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-mute">
           {title}
@@ -132,6 +132,7 @@ function DirectLink({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
+      data-gsap-hover="card"
       className="group flex items-center gap-3 rounded-lg border border-stroke bg-bg-2 px-3 py-2 transition-colors hover:border-accent"
     >
       <span className="grid h-7 w-7 place-items-center rounded-md border border-stroke text-ink-soft transition-colors group-hover:border-accent group-hover:text-accent">

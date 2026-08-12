@@ -9,6 +9,8 @@ import {
   Terminal as TerminalIcon,
 } from "lucide-react";
 import clsx from "clsx";
+import { gsap, useGSAP } from "@/components/motion/gsap";
+import { prefersReducedMotion } from "@/components/motion/preferences";
 import { emit } from "@/lib/achievements/events";
 
 export interface PaletteItem {
@@ -43,6 +45,8 @@ export function CommandPalette({ posts }: { posts: BlogLink[] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Build the full item list (memoized over posts only — joke commands are static).
@@ -159,6 +163,46 @@ export function CommandPalette({ posts }: { posts: BlogLink[] }) {
     }
   }, [open]);
 
+  useGSAP(
+    () => {
+      const overlay = overlayRef.current;
+      const panel = panelRef.current;
+      if (!open || !overlay || !panel || prefersReducedMotion()) return;
+
+      const rows = gsap.utils.toArray<HTMLElement>(
+        "[data-palette-row]",
+        panel,
+      );
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 });
+      tl.fromTo(
+        panel,
+        { autoAlpha: 0, filter: "blur(6px)", scale: 0.975, y: -8 },
+        {
+          autoAlpha: 1,
+          duration: 0.32,
+          filter: "blur(0px)",
+          scale: 1,
+          y: 0,
+        },
+        0,
+      );
+      tl.fromTo(
+        rows.slice(0, 12),
+        { autoAlpha: 0, x: -8 },
+        {
+          autoAlpha: 1,
+          clearProps: "opacity,visibility,transform",
+          duration: 0.24,
+          stagger: 0.018,
+          x: 0,
+        },
+        "-=0.16",
+      );
+    },
+    { dependencies: [open], revertOnUpdate: true },
+  );
+
   function run(item: PaletteItem) {
     setOpen(false);
     if (item.action) {
@@ -188,11 +232,13 @@ export function CommandPalette({ posts }: { posts: BlogLink[] }) {
 
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-[14vh] backdrop-blur-sm"
       onClick={() => setOpen(false)}
       role="presentation"
     >
       <div
+        ref={panelRef}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onPaletteKey}
         role="dialog"
@@ -273,6 +319,8 @@ function Groups({
                   <li key={it.id}>
                     <button
                       type="button"
+                      data-palette-row
+                      data-gsap-hover="nav"
                       onMouseEnter={() => {
                         // Soft pointer affordance — keyboard remains primary.
                       }}

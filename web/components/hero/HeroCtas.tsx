@@ -20,6 +20,8 @@ export function HeroCtas() {
         <a
           href={profile.resumeUrl}
           download
+          data-gsap-magnetic
+          data-gsap-strength="0.08"
           onClick={() => emit({ type: "cta:resume" })}
           className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-4 py-2.5 font-mono text-[13px] font-medium transition-transform hover:-translate-y-0.5"
           style={{
@@ -33,6 +35,8 @@ export function HeroCtas() {
         <button
           type="button"
           data-cta="contact"
+          data-gsap-magnetic
+          data-gsap-strength="0.08"
           onClick={openContact}
           className="group inline-flex items-center gap-2.5 rounded-lg border border-stroke bg-panel px-4 py-2.5 font-mono text-[13px] font-medium text-ink transition-colors hover:bg-panel-2 hover:border-ink-mute"
         >

@@ -5,14 +5,20 @@ import { Tagline } from "./Tagline";
 import { JsonBio } from "./JsonBio";
 import { IconLinks } from "./IconLinks";
 import { HeroCtas } from "./HeroCtas";
+import { GsapHeroSection } from "@/components/motion/GsapHeroSection";
 
 export function HeroPanel() {
   return (
-    <section className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]">
+    <GsapHeroSection className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]">
       {/* Left column */}
       <div>
-        <Eyebrow text={profile.statusChip} />
-        <h1 className="my-3 text-[clamp(30px,5.2vw,60px)] font-extrabold leading-[1.05] tracking-tight">
+        <div data-gsap-hero-item>
+          <Eyebrow text={profile.statusChip} />
+        </div>
+        <h1
+          data-gsap-hero-item
+          className="my-3 text-[clamp(30px,5.2vw,60px)] font-extrabold leading-[1.05] tracking-tight"
+        >
           <span
             className="bg-clip-text text-transparent"
             style={{
@@ -26,12 +32,16 @@ export function HeroPanel() {
           </span>
           <Cursor />
         </h1>
-        <Tagline source={profile.tagline} />
+        <div data-gsap-hero-item>
+          <Tagline source={profile.tagline} />
+        </div>
 
         <div className="my-6 grid max-w-[580px] grid-cols-1 gap-2 min-[701px]:grid-cols-2">
           {profile.meta.map((row) => (
             <div
               key={row.key}
+              data-gsap-chip
+              data-gsap-hover="chip"
               className="flex items-center gap-2.5 rounded-lg border border-stroke bg-panel px-3 py-2 font-mono text-xs text-ink-soft"
             >
               <span className="min-w-[80px] text-ink-mute">{row.key}</span>
@@ -50,6 +60,7 @@ export function HeroPanel() {
             {profile.stack.map((group) => (
               <div
                 key={group.category}
+                data-gsap-hero-item
                 className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3"
               >
                 <span className="min-w-[80px] shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-mute">
@@ -59,6 +70,8 @@ export function HeroPanel() {
                   {group.items.map((item) => (
                     <span
                       key={item}
+                      data-gsap-chip
+                      data-gsap-hover="chip"
                       className="rounded-md border border-stroke bg-bg-2 px-2 py-0.5 font-mono text-[11px] text-ink-soft"
                     >
                       {item}
@@ -70,20 +83,26 @@ export function HeroPanel() {
           </div>
         </div>
 
-        <div className="mb-5">
+        <div data-gsap-hero-item className="mb-5">
           <HeroCtas />
         </div>
 
-        <IconLinks />
+        <div data-gsap-hero-item>
+          <IconLinks />
+        </div>
       </div>
 
       {/* Right column — stacks below the hero on mobile (single column),
           sits side-by-side at ≥1101px. */}
       <div className="flex flex-col gap-3.5">
-        <JsonBio />
-        <AchievementsPanel allowReset />
+        <div data-gsap-hero-card data-gsap-hover="card">
+          <JsonBio />
+        </div>
+        <div data-gsap-hero-card data-gsap-hover="card">
+          <AchievementsPanel allowReset />
+        </div>
       </div>
-    </section>
+    </GsapHeroSection>
   );
 }
 

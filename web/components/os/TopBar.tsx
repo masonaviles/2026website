@@ -8,6 +8,7 @@ import { HelpButton } from "./HelpButton";
 export function TopBar() {
   return (
     <header
+      data-gsap-shell="topbar"
       className="flex items-center gap-2 border-b border-stroke px-2 sm:px-3.5"
       style={{ background: "var(--topbar-grad)" }}
     >

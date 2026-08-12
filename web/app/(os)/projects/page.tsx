@@ -10,7 +10,7 @@ export const metadata = {
 export default function ProjectsPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header>
+      <header data-gsap-route-item>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/projects — {PROJECTS.length} entries
         </p>

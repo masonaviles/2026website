@@ -36,6 +36,7 @@ export function Tabs() {
   const pathname = usePathname() ?? "/";
   return (
     <nav
+      data-gsap-shell="tabs"
       className="scrollbar-themed flex items-stretch overflow-x-auto border-b border-stroke"
       style={{ background: "var(--tabs-bg)" }}
       aria-label="Open files"
@@ -47,6 +48,7 @@ export function Tabs() {
             key={tab.name}
             href={tab.href}
             aria-current={active ? "page" : undefined}
+            data-gsap-hover="tab"
             className={clsx(
               "relative flex flex-shrink-0 items-center gap-2 border-r border-stroke px-3.5 py-2 font-mono text-xs transition-colors",
               active

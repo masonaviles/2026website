@@ -4,7 +4,9 @@ import { Folder, Circle, Award, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap, useGSAP } from "@/components/motion/gsap";
+import { prefersReducedMotion } from "@/components/motion/preferences";
 import {
   ACHIEVEMENT_IDS,
   ACHIEVEMENTS,
@@ -58,6 +60,8 @@ export function Rail({ postCount }: { postCount: number }) {
   const WORKSPACE = workspace(postCount);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showAllAchievements, setShowAllAchievements] = useState(false);
+  const drawerRootRef = useRef<HTMLDivElement>(null);
+  const drawerPanelRef = useRef<HTMLElement>(null);
   const achievementState = useAchievements();
 
   // Latest unlocked first, then fill (or fully expand) with locked rows.
@@ -116,6 +120,40 @@ export function Rail({ postCount }: { postCount: number }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [drawerOpen]);
 
+  useGSAP(
+    () => {
+      const root = drawerRootRef.current;
+      const panel = drawerPanelRef.current;
+      if (!drawerOpen || !root || !panel || prefersReducedMotion()) return;
+
+      const rows = gsap.utils.toArray<HTMLElement>(
+        "[data-gsap-hover], [data-rail-row]",
+        panel,
+      );
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(root, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 });
+      tl.fromTo(
+        panel,
+        { autoAlpha: 0, x: -28 },
+        { autoAlpha: 1, duration: 0.32, x: 0 },
+        0,
+      );
+      tl.fromTo(
+        rows.slice(0, 18),
+        { autoAlpha: 0, x: -8 },
+        {
+          autoAlpha: 1,
+          clearProps: "opacity,visibility,transform",
+          duration: 0.22,
+          stagger: 0.018,
+          x: 0,
+        },
+        "-=0.14",
+      );
+    },
+    { dependencies: [drawerOpen], revertOnUpdate: true },
+  );
+
   const railBody = (
     <div className="scrollbar-themed flex h-full flex-col gap-3 overflow-y-auto font-mono">
       <div className="lg:hidden flex items-center justify-between px-1 pt-1">
@@ -126,6 +164,7 @@ export function Rail({ postCount }: { postCount: number }) {
           type="button"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close menu"
+          data-gsap-hover="icon"
           className="grid h-7 w-7 place-items-center rounded-md text-ink-mute transition-colors hover:bg-panel-2 hover:text-ink"
         >
           <X size={14} />
@@ -141,6 +180,7 @@ export function Rail({ postCount }: { postCount: number }) {
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  data-gsap-hover="nav"
                   className={clsx(
                     "flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors",
                     active ? "text-accent" : "text-ink-soft hover:bg-panel hover:text-ink",
@@ -198,6 +238,7 @@ export function Rail({ postCount }: { postCount: number }) {
           type="button"
           onClick={() => setShowAllAchievements((v) => !v)}
           aria-expanded={showAllAchievements}
+          data-gsap-hover="nav"
           className="mt-1 ml-2.5 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-mute transition-colors hover:text-accent"
         >
           {showAllAchievements ? (
@@ -214,6 +255,7 @@ export function Rail({ postCount }: { postCount: number }) {
     <>
       {/* Desktop inline rail */}
       <aside
+        data-gsap-shell="rail"
         className="scrollbar-themed hidden overflow-y-auto border-r border-stroke px-2 py-3.5 font-mono lg:block"
         style={{ background: "var(--rail-bg)" }}
         aria-label="Workspace"
@@ -224,6 +266,7 @@ export function Rail({ postCount }: { postCount: number }) {
       {/* Mobile drawer */}
       {drawerOpen && (
         <div
+          ref={drawerRootRef}
           className="fixed inset-0 z-40 lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -235,6 +278,7 @@ export function Rail({ postCount }: { postCount: number }) {
             aria-hidden="true"
           />
           <aside
+            ref={drawerPanelRef}
             className="relative ml-0 h-full w-[280px] max-w-[80vw] overflow-y-auto border-r border-stroke px-2 py-3"
             style={{ background: "var(--rail-bg)" }}
           >
@@ -267,7 +311,10 @@ function RailHeading({
 
 function OutlineRow({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink-soft">
+    <li
+      data-rail-row
+      className="flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink-soft"
+    >
       <span className="w-2.5" />
       <span className="grid w-3.5 place-items-center text-accent-2">
         <Circle size={10} aria-hidden="true" />
@@ -286,6 +333,7 @@ function AchievementRow({
 }) {
   return (
     <li
+      data-rail-row
       className={clsx(
         "flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.5 text-xs",
         unlocked ? "text-ink-soft" : "text-ink-soft opacity-55",

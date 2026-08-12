@@ -37,7 +37,7 @@ const DEMOS = [
 export default function PlaygroundIndex() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header>
+      <header data-gsap-route-item>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
           ~/playground — {DEMOS.length} demos
         </p>
@@ -58,6 +58,8 @@ export default function PlaygroundIndex() {
             <Link
               key={d.href}
               href={d.href}
+              data-gsap-card
+              data-gsap-hover="card"
               className="group flex flex-col gap-3 rounded-2xl border border-stroke bg-panel p-5 transition-all hover:-translate-y-0.5 hover:border-accent"
             >
               <div className="flex items-start justify-between gap-3">

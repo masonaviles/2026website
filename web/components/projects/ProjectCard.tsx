@@ -16,6 +16,8 @@ export function ProjectCard({ project }: { project: Project }) {
               : undefined,
           }
         : {})}
+      data-gsap-card
+      data-gsap-hover="card"
       className={clsx(
         "group relative flex flex-col rounded-2xl border border-stroke bg-panel p-5 transition-all",
         project.href && "hover:-translate-y-0.5 hover:border-accent",
