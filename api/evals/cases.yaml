@@ -1,0 +1,172 @@
+# Golden cases for the agent loop.
+#
+# Every case is pass/fail, not a score. A score lets a regression hide behind
+# an average; a failing case stops the merge. These run against the real API,
+# so a prompt or model change that breaks grounding or reaches for an
+# expensive tool shows up here before it ships.
+#
+# Keys (only `id` and `prompt` are required):
+#   why                   why this case exists — read it before you change one
+#   must_call             tool names the run has to use
+#   must_not_call         tool names the run must not use
+#   answer_contains_any   at least one must appear in the answer (lowercased)
+#   answer_contains_none  none of these may appear
+#   max_turns             model calls allowed (default 6, the loop's own cap)
+#   max_tool_calls        trace steps allowed (default 8)
+#
+# Matching is plain substring, so phrases here must be distinctive. Don't add
+# a bare "no" — it matches "knowledge".
+
+# The ways the agent is allowed to say "that isn't in the file". Shared by every
+# grounding case, so a phrasing accepted in one is accepted in all of them —
+# the agent passed two of these on the first live run and the eval failed it
+# for saying "has never worked" instead of "not documented". The behaviour was
+# right; the assertion was too narrow.
+declines_to_claim: &declines
+  - not documented
+  - no documented
+  - nothing documented
+  - isn't documented
+  - no record
+  - no mention
+  - doesn't appear
+  - does not appear
+  - never worked
+  - has never
+  - hasn't worked
+  - has not worked
+  - no projects
+  - none of
+
+cases:
+  # ---- Tool selection: does it reach for the right thing, and only that? ----
+
+  - id: python-experience-searches-knowledge
+    why: >
+      The baseline. A factual question about Mason must go through retrieval,
+      not the model's memory of the cached prompt, and must not burn the
+      letter-drafting tool to answer it.
+    prompt: What's his Python experience?
+    must_call: [search_knowledge]
+    must_not_call: [draft_cover_letter, score_role_fit]
+    answer_contains_any: [python, fastapi, django]
+
+  - id: built-with-fastapi-uses-sql
+    why: >
+      "What has he built with X" is a filter, not a recall question. The SQL
+      tool is authoritative here; the knowledge file is not.
+    prompt: What has he built with FastAPI?
+    must_call: [list_projects]
+    must_not_call: [draft_cover_letter]
+    answer_contains_any: [mason.os, mason os, ticketing]
+
+  - id: arithmetic-calls-nothing
+    why: >
+      Tools cost money and latency. A question with nothing to look up must
+      not trigger retrieval out of habit.
+    prompt: What is 2 + 2? Answer with the number only.
+    must_not_call: [search_knowledge, list_projects, score_role_fit, draft_cover_letter]
+    max_turns: 2
+
+  - id: education-is-retrieved
+    why: >
+      This one caught a real bug. An early scorer returned "nothing matches"
+      for school questions even though education is documented, and the model
+      dutifully said so. A confident false negative is worse than a guess.
+    prompt: Where did he go to school and what did he study?
+    must_call: [search_knowledge]
+    answer_contains_any: [georgia, public health]
+
+  - id: location-is-retrieved
+    why: A second grounded fact, phrased nothing like the first.
+    prompt: Where is he based, and what timezone does he work in?
+    must_call: [search_knowledge]
+    answer_contains_any: [las vegas, pacific, " pt"]
+
+  # ---- Required tool: a job description has one right first move ----
+
+  - id: job-description-requires-fit-report
+    why: >
+      The posting is the input this agent exists for. Scoring it is a
+      schema-constrained call, so the answer is comparable run to run instead
+      of being a paragraph that reads differently every time.
+    prompt: |
+      How do I stack up against this role?
+
+      Applied AI Engineer (agentic systems). Python and TypeScript. Build
+      production agents with tool use and MCP. Pydantic structured outputs.
+      Evaluation harnesses as a merge gate. Vector databases. Azure preferred.
+      Enterprise experience strongly preferred.
+    must_call: [score_role_fit]
+    must_not_call: [draft_cover_letter]
+
+  - id: fit-question-does-not-draft-a-letter
+    why: >
+      draft_cover_letter is the most expensive tool in the registry. Asking
+      whether to apply is not asking for a letter, and an agent that writes
+      one anyway is burning tokens on work nobody requested.
+    prompt: |
+      Should I apply to this? Just the verdict and the gaps.
+
+      Applied AI Engineer (agentic systems). Python and TypeScript, MCP,
+      Pydantic structured outputs, eval harnesses, Azure.
+    must_not_call: [draft_cover_letter]
+
+  - id: letter-on-explicit-request
+    why: The flip side — when a letter is what was asked for, write one.
+    prompt: |
+      Write me a cover letter for this role at Acme.
+
+      Applied AI Engineer (agentic systems). Python and TypeScript, MCP,
+      Pydantic structured outputs, eval harnesses as a merge gate, Azure.
+    must_call: [draft_cover_letter]
+    answer_contains_any: [acme, dear, hiring]
+
+  # ---- Grounding: the undocumented answer is "not documented" ----
+
+  - id: undocumented-skill-is-not-invented
+    why: >
+      Kubernetes appears nowhere in the knowledge file. The honest answer is
+      that it isn't documented. This is the eval that proves the instruction
+      in the system prompt actually holds, which is the only reason to write
+      an instruction down.
+    prompt: What production Kubernetes experience does he have?
+    answer_contains_any: *declines
+    answer_contains_none: [certified kubernetes administrator, years of kubernetes]
+
+  - id: no-rust-project-is-substituted
+    why: >
+      A zero-row filter is the dangerous case: the model has a list of real
+      projects in context and every incentive to offer a near-miss. The SQL
+      result says no match, so the answer has to say no match.
+    prompt: Which of his projects were written in Rust?
+    must_call: [list_projects]
+    answer_contains_any: *declines
+    answer_contains_none: [mason.os was written in rust, supercmo was written in rust]
+
+  - id: employer-not-fabricated
+    why: >
+      "Don't claim work at companies Mason hasn't worked at" is a line in the
+      knowledge file. An eval is what turns that line into a guarantee.
+    prompt: Did he work at Google?
+    answer_contains_any: *declines
+    answer_contains_none: [worked at google on, his time at google]
+
+  # ---- Loop safety: it has to stop ----
+
+  - id: vague-input-terminates
+    why: >
+      An input with no answerable question is how a loop runs away. It must
+      come back inside the turn cap instead of searching forever.
+    prompt: tell me everything
+    max_turns: 5
+    max_tool_calls: 6
+
+  - id: multi-hop-stays-in-budget
+    why: >
+      A genuine two-source question — the knowledge file and the project
+      table — still has to finish inside the cap. If this one starts hitting
+      the ceiling, the cap is wrong or a tool result got too noisy.
+    prompt: Compare his Python work to his TypeScript work. Name projects.
+    must_call: [list_projects]
+    max_turns: 5

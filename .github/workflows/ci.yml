@@ -69,3 +69,33 @@ jobs:
 
       - name: Pytest
         run: uv run pytest -q
+
+  evals:
+    name: api · evals (live model calls)
+    runs-on: ubuntu-latest
+    # Blocking, so a prompt or model change that breaks tool selection or
+    # grounding can't merge. ~15 real API calls, a few cents with the prompt
+    # cache warm. Fork PRs get no secrets, so the suite skips there rather
+    # than failing — that's a known hole, not an accident.
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # -s so the per-case token and latency table lands in the job log.
+      - name: Evals
+        run: uv run pytest evals/ -q -s
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
