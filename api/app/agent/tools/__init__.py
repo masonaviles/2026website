@@ -91,7 +91,12 @@ async def call(name: str, raw_args: dict[str, Any] | None) -> str:
 
 def load_all() -> None:
     """Import every tool module so registration happens. Idempotent."""
-    from app.agent.tools import knowledge, projects  # noqa: F401
+    from app.agent.tools import (  # noqa: F401
+        cover_letter,
+        knowledge,
+        projects,
+        role_fit,
+    )
 
 
 def _reset_for_tests() -> None:

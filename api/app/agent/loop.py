@@ -23,14 +23,10 @@ import logging
 import time
 from typing import Any
 
+from app.agent import usage as usage_tracker
 from app.agent.tools import ToolError, call, load_all, schemas
 from app.schemas.agent import AgentOut, TraceStep
-from app.services.anthropic_client import (
-    MODEL_CHAT,
-    chat_system_blocks,
-    get_client,
-    usage_to_dict,
-)
+from app.services.anthropic_client import MODEL_CHAT, chat_system_blocks, get_client
 
 logger = logging.getLogger("mason.agent")
 
@@ -44,13 +40,6 @@ MAX_TRACE_RESULT_CHARS = 600
 _CAP_MESSAGE = (
     "I used up my tool budget on that one without reaching an answer. "
     "Try asking something narrower."
-)
-
-_USAGE_KEYS = (
-    "input_tokens",
-    "output_tokens",
-    "cache_creation_input_tokens",
-    "cache_read_input_tokens",
 )
 
 AGENT_INSTRUCTIONS = (
@@ -102,7 +91,8 @@ async def run_agent(
 
     transcript: list[Any] = [dict(m) for m in messages]
     trace: list[TraceStep] = []
-    usage: dict[str, int] = dict.fromkeys(_USAGE_KEYS, 0)
+    # Totals cover the loop's own calls and any the tools make.
+    usage_tracker.start()
     text = ""
     turn = 0
 
@@ -116,16 +106,14 @@ async def run_agent(
             tools=tools,
         )
 
-        for key, value in usage_to_dict(response.usage).items():
-            if key in usage and isinstance(value, int):
-                usage[key] += value
+        usage_tracker.add(response.usage)
 
         content = _blocks_to_dicts(response.content)
         text = "\n".join(b["text"] for b in content if b["type"] == "text").strip()
         tool_uses = [b for b in content if b["type"] == "tool_use"]
 
         if not tool_uses:
-            return AgentOut(text=text, trace=trace, usage=usage, turns=turn)
+            return AgentOut(text=text, trace=trace, usage=usage_tracker.totals(), turns=turn)
 
         if turn >= max_turns:
             # Out of budget with tools still pending: stop here rather than
@@ -134,7 +122,7 @@ async def run_agent(
             return AgentOut(
                 text=text or _CAP_MESSAGE,
                 trace=trace,
-                usage=usage,
+                usage=usage_tracker.totals(),
                 turns=turn,
                 stopped_at_cap=True,
             )
@@ -181,7 +169,7 @@ async def run_agent(
     return AgentOut(
         text=text or _CAP_MESSAGE,
         trace=trace,
-        usage=usage,
+        usage=usage_tracker.totals(),
         turns=turn,
         stopped_at_cap=True,
     )

@@ -63,8 +63,13 @@ async def projects() -> AsyncIterator[None]:
 # --- registry -------------------------------------------------------------
 
 
-def test_both_tools_registered() -> None:
-    assert set(names()) == {"search_knowledge", "list_projects"}
+def test_every_tool_is_registered() -> None:
+    assert set(names()) == {
+        "search_knowledge",
+        "list_projects",
+        "score_role_fit",
+        "draft_cover_letter",
+    }
 
 
 def test_schemas_are_shaped_for_the_api() -> None:

@@ -96,7 +96,12 @@ async def test_tools_are_declared_on_every_call() -> None:
     await run_agent([{"role": "user", "content": "hi"}], client=client)
 
     tools = client.calls[0]["tools"]
-    assert {t["name"] for t in tools} == {"search_knowledge", "list_projects"}
+    assert {t["name"] for t in tools} == {
+        "search_knowledge",
+        "list_projects",
+        "score_role_fit",
+        "draft_cover_letter",
+    }
 
 
 async def test_runs_a_tool_then_answers(one_project: None) -> None:
@@ -273,3 +278,45 @@ async def test_ask_route_validates_payload(monkeypatch: pytest.MonkeyPatch) -> N
     async with AsyncClient(transport=transport, base_url="http://test") as http:
         res = await http.post("/api/ai/ask", json={"messages": []})
     assert res.status_code == 422
+
+
+# --- usage accounting -----------------------------------------------------
+
+
+async def test_usage_counts_calls_a_tool_makes_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Nested model calls are the larger half of a score_role_fit run.
+
+    Counting only the loop's own calls understated a run's cost, which for a
+    page that prints token usage is a wrong number, not a missing one.
+    """
+    from app.agent import usage as usage_tracker
+
+    async def spends_tokens(name: str, args: dict[str, Any] | None) -> str:
+        usage_tracker.add(
+            SimpleNamespace(
+                input_tokens=500,
+                output_tokens=100,
+                cache_creation_input_tokens=0,
+                cache_read_input_tokens=0,
+            )
+        )
+        return "done"
+
+    monkeypatch.setattr("app.agent.loop.call", spends_tokens)
+    client = FakeClient(
+        response(tool_block("score_role_fit", {}), tokens=10),
+        response(text_block("here you go"), tokens=10),
+    )
+    out = await run_agent([{"role": "user", "content": "do I fit?"}], client=client)
+
+    # 10 + 10 from the loop, 500 from inside the tool.
+    assert out.usage["input_tokens"] == 520
+    assert out.usage["output_tokens"] == 2 + 2 + 100
+
+
+async def test_a_tool_run_outside_an_agent_run_does_not_explode() -> None:
+    """add() outside a run is a no-op, so tools stay usable on their own."""
+    from app.agent import usage as usage_tracker
+
+    usage_tracker.add(SimpleNamespace(input_tokens=1, output_tokens=1))
+    assert usage_tracker.totals()["input_tokens"] >= 0
