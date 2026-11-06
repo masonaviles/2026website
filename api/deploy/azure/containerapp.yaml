@@ -1,0 +1,88 @@
+# Container App definition for mason-os-api.
+#
+# Declarative on purpose: a volume mount can't be expressed with `az containerapp
+# create` flags, and a YAML file is reviewable in a diff where a chain of CLI
+# flags isn't. Applied with:
+#
+#   envsubst < containerapp.yaml > /tmp/app.yaml
+#   az containerapp create --name mason-os-api --resource-group mason-os --yaml /tmp/app.yaml
+#
+# Substituted at apply time, never committed: ENV_ID, IMAGE, and the secret
+# values. See README.md.
+location: ${LOCATION}
+identity:
+  type: None
+properties:
+  managedEnvironmentId: ${ENV_ID}
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: true
+      targetPort: 8000
+      transport: auto
+      allowInsecure: false
+    # Values come from the shell environment at apply time. An `update --yaml`
+    # replaces the secret list wholesale, so every secret the app needs has to
+    # be present on every apply — that's why they're here and not set out of
+    # band with `az containerapp secret set`.
+    secrets:
+      - name: anthropic-api-key
+        value: ${ANTHROPIC_API_KEY}
+      - name: turnstile-secret
+        value: ${TURNSTILE_SECRET}
+      - name: resend-api-key
+        value: ${RESEND_API_KEY}
+  template:
+    containers:
+      - name: api
+        image: ${IMAGE}
+        resources:
+          cpu: 0.5
+          memory: 1.0Gi
+        env:
+          - name: DATABASE_URL
+            value: sqlite+aiosqlite:////data/mason.db
+          - name: ENVIRONMENT
+            value: production
+          - name: ALLOWED_ORIGINS
+            value: https://gitaddmason.dev
+          - name: ANTHROPIC_API_KEY
+            secretRef: anthropic-api-key
+          - name: TURNSTILE_SECRET
+            secretRef: turnstile-secret
+          - name: RESEND_API_KEY
+            secretRef: resend-api-key
+        probes:
+          # /health touches the database, so a broken volume mount fails the
+          # probe instead of serving 500s from a revision marked healthy.
+          - type: Liveness
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          - type: Readiness
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+        volumeMounts:
+          - volumeName: data
+            mountPath: /data
+    scale:
+      # Never more than one replica: SQLite over an SMB share tolerates one
+      # writer, not two, and `alembic upgrade head` runs in the start command,
+      # so two replicas booting together would race it. That cap is the ceiling
+      # on this design — a second replica means moving to Postgres.
+      #
+      # Scales to zero when idle. An always-on replica at this size runs well
+      # past the monthly free grant into real money, which isn't worth it for a
+      # demo endpoint; the cost is a cold start on the first request after an
+      # idle stretch, including the migration step. Set minReplicas to 1 if
+      # this ever serves the live site.
+      minReplicas: 0
+      maxReplicas: 1
+    volumes:
+      - name: data
+        storageType: AzureFile
+        storageName: ${STORAGE_NAME}
