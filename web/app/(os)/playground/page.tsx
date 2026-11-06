@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Bug, FileText, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Bug, FileText, MessageSquare, Wrench } from "lucide-react";
 
 export const metadata = {
   title: "~/playground · mason.os",
@@ -8,6 +8,14 @@ export const metadata = {
 };
 
 const DEMOS = [
+  {
+    href: "/playground/agent",
+    title: "Agent with a visible trace",
+    description:
+      "Four tools, a six-turn loop, and every tool call shown with its arguments, result, latency and tokens. Paste a job description and watch it work.",
+    badges: ["tool use", "structured output", "eval-gated"],
+    icon: Wrench,
+  },
   {
     href: "/playground/ask",
     title: "Ask about Mason",
@@ -45,9 +53,10 @@ export default function PlaygroundIndex() {
           Real Claude, real React.
         </h1>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
-          Two demos hit the Anthropic API through a FastAPI proxy with prompt
-          caching. One mini-game fixes broken React components live. All three
-          are real working code — no hand-waving.
+          Three demos hit the Anthropic API through a FastAPI proxy with prompt
+          caching — one of them runs a tool-calling loop and shows you the trace.
+          One mini-game fixes broken React components live. All of it is real
+          working code — no hand-waving.
         </p>
       </header>
 

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { ArrowUp, RotateCcw, Sparkles } from "lucide-react";
 import { streamSse, type SseDone } from "@/lib/sse";
+import { UsagePanel } from "@/components/playground/UsagePanel";
+import { Inline } from "@/components/playground/Inline";
 import { emit } from "@/lib/achievements/events";
 import {
   TurnstileGate,
@@ -229,44 +231,12 @@ function Bubble({ role, content }: { role: Msg["role"]; content: string }) {
         }
         style={isUser ? { color: "var(--btn-primary-ink)" } : undefined}
       >
-        {content || (
+        {content ? (
+          <Inline text={content} />
+        ) : (
           <span className="font-mono text-[11px] text-ink-mute">thinking…</span>
         )}
       </div>
-    </div>
-  );
-}
-
-function UsagePanel({ usage }: { usage: SseDone["usage"] }) {
-  const hit = usage.cache_read_input_tokens > 0;
-  return (
-    <details className="rounded-xl border border-stroke bg-panel p-4 text-[11px] text-ink-mute">
-      <summary className="cursor-pointer font-mono uppercase tracking-[0.08em]">
-        usage · {hit ? "🟢 cache hit" : "⚪ cold"}
-      </summary>
-      <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-[11px] sm:grid-cols-4">
-        <Stat label="input" value={usage.input_tokens} />
-        <Stat label="output" value={usage.output_tokens} />
-        <Stat label="cache write" value={usage.cache_creation_input_tokens} />
-        <Stat label="cache read" value={usage.cache_read_input_tokens} accent={hit} />
-      </div>
-    </details>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: number;
-  accent?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-0.5 rounded-md border border-stroke bg-bg-2 px-2 py-1.5">
-      <span className="text-ink-mute">{label}</span>
-      <span className={accent ? "text-accent" : "text-ink"}>{value}</span>
     </div>
   );
 }
