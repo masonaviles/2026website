@@ -121,6 +121,23 @@ export const PROJECTS: Project[] = [
     image: "/projects/overmelt.jpg",
   },
   {
+    id: "porter-pass",
+    title: "Porter Pass",
+    context: "Product build · school dance ticketing",
+    era: "2026",
+    summary:
+      "School dance tickets that text parents. Students buy online, a parent approves and signs the waiver by text, and every door scan texts home.",
+    highlights: [
+      "Organizer app with roles, sponsor approvals, school branding and background jobs for reminders and refunds.",
+      "Phone-camera door scanner with volunteer and lead PINs.",
+      "English and Spanish from day one; a test keeps both dictionaries in sync.",
+    ],
+    tags: ["fullstack", "i18n", "ecommerce"],
+    stack: ["next.js", "react", "typescript", "firebase", "stripe", "netlify"],
+    href: "https://porter-pass.netlify.app/",
+    image: "/projects/porter-pass.jpg",
+  },
+  {
     id: "beyond-the-man-box",
     title: "Beyond The Man Box",
     context: "Co-founder & fractional CTO · sole engineer",
