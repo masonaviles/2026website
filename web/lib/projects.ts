@@ -73,6 +73,40 @@ export const PROJECTS: Project[] = [
     meta: true,
   },
   {
+    id: "beren",
+    title: "Beren — Shopify theme",
+    context: "Custom Shopify theme · Toptal client",
+    era: "2026",
+    summary:
+      "A custom Shopify theme for Beren, a luxury tennis apparel and cosmetics brand, built from a Figma hand-off: homepage, product, collection, slide-out bag, search and a pre-launch 'coming soon' gate.",
+    highlights: [
+      "Product page driven by metafields: size assistant, swatches with fallbacks, and Complete your look.",
+      "Slide-out bag with discounts and recommendations; a ?bag= link refills it from an email or ad.",
+      "Per-network affiliate pixels kept out of the theme, with a consent and tracking plan.",
+    ],
+    tags: ["ecommerce", "frontend"],
+    stack: ["shopify", "liquid", "javascript", "css", "figma"],
+    href: "https://shopberen.com",
+    image: "/projects/beren.jpg",
+  },
+  {
+    id: "wedding-site",
+    title: "Mason & Shay 2027",
+    context: "Personal · wedding website",
+    era: "2026",
+    summary:
+      "Our wedding site: schedule, venue, travel and Bali guides, registry and gallery, with an RSVP flow guests can come back to and update.",
+    highlights: [
+      "RSVPs land in Netlify Blobs through a form-submission function.",
+      "Guests reload their own reply by exact email + phone match, rate-limited, never listable.",
+      "Password-protected admin list using the browser's Basic Auth prompt and a timing-safe compare.",
+    ],
+    tags: ["fullstack", "frontend"],
+    stack: ["html", "css", "javascript", "netlify-functions", "netlify-blobs"],
+    href: "https://masonshay2027.com/",
+    image: "/projects/wedding.jpg",
+  },
+  {
     id: "allfluence",
     title: "Content creator job board",
     context: "Lead contributor · Allfluence",
