@@ -55,24 +55,6 @@ export const PROJECTS: Project[] = [
     image: "/projects/beyond-the-man-box.jpg",
   },
   {
-    id: "mason-os",
-    title: "mason.os",
-    context: "Personal · Next.js + FastAPI + SQLite",
-    era: "2026 –",
-    summary:
-      "This site. An interactive 'operating system' portfolio — window chrome, command palette, gamified exploration, Bug Hunt mini-game. Built with Claude Code as a co-author.",
-    highlights: [
-      "Next.js 16 (App Router) on Netlify; FastAPI + SQLAlchemy on Fly.io with SQLite on a mounted volume.",
-      "Live design system at /system uses the same component imports as the production hero.",
-      "Light/dark theme with hydration-safe pre-paint toggle.",
-    ],
-    tags: ["fullstack", "design-system", "ai", "frontend"],
-    stack: ["next.js", "react", "typescript", "tailwind", "fastapi", "sqlite"],
-    href: "https://gitaddmason.dev",
-    image: "/projects/mason-os.jpg",
-    meta: true,
-  },
-  {
     id: "beren",
     title: "Beren — Shopify theme",
     context: "Custom Shopify theme · Toptal client",
@@ -232,6 +214,24 @@ export const PROJECTS: Project[] = [
     stack: ["python", "javascript", "web-scraping"],
     href: "https://www.transanta.com/",
     image: "/projects/transanta.jpg",
+  },
+  {
+    id: "mason-os",
+    title: "mason.os",
+    context: "Personal · Next.js + FastAPI + SQLite",
+    era: "2026 –",
+    summary:
+      "This site. An interactive 'operating system' portfolio — window chrome, command palette, gamified exploration, Bug Hunt mini-game. Built with Claude Code as a co-author.",
+    highlights: [
+      "Next.js 16 (App Router) on Netlify; FastAPI + SQLAlchemy on Fly.io with SQLite on a mounted volume.",
+      "Live design system at /system uses the same component imports as the production hero.",
+      "Light/dark theme with hydration-safe pre-paint toggle.",
+    ],
+    tags: ["fullstack", "design-system", "ai", "frontend"],
+    stack: ["next.js", "react", "typescript", "tailwind", "fastapi", "sqlite"],
+    href: "https://gitaddmason.dev",
+    image: "/projects/mason-os.jpg",
+    meta: true,
   },
   {
     id: "shopify-cro",
