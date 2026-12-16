@@ -31,12 +31,6 @@ export function StatusBar() {
       <span className="hidden sm:contents">
         <Sep />
       </span>
-      <span className="hidden md:inline-flex shrink-0 items-center gap-1.5">
-        human-paired with Claude
-      </span>
-      <span className="hidden md:contents">
-        <Sep />
-      </span>
       <kbd className="shrink-0 rounded border border-stroke bg-panel-2 px-1.5 py-px text-[10px] text-ink-soft">
         ⌘K
       </kbd>

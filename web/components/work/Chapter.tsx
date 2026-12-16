@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { ACCENT_COLORS, type WorkEntry } from "@/lib/work";
+import { RevealLines } from "@/components/motion/RevealLines";
 
 export function Chapter({ entry }: { entry: WorkEntry }) {
   const accent = ACCENT_COLORS[entry.accent];
@@ -31,9 +32,9 @@ export function Chapter({ entry }: { entry: WorkEntry }) {
           {entry.role}
           <span className="text-ink-soft"> · {entry.company}</span>
         </h3>
-        <p className="text-sm leading-relaxed text-ink-soft" style={{ maxWidth: "70ch" }}>
+        <RevealLines className="text-sm leading-relaxed text-ink" style={{ maxWidth: "70ch" }}>
           {entry.summary}
-        </p>
+        </RevealLines>
       </header>
 
       {entry.metrics && entry.metrics.length > 0 && (

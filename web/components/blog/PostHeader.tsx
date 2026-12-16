@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import type { Frontmatter } from "@/lib/blog";
+import { HeroScene } from "@/components/hero/HeroScene";
 
 export function PostHeader({
   meta,
@@ -10,8 +11,9 @@ export function PostHeader({
   readingMinutes: number;
 }) {
   return (
-    <header data-gsap-route-item className="not-prose mb-8 flex flex-col gap-3">
+    <HeroScene className="not-prose mb-8 flex flex-col gap-3">
       <Link
+        data-hero-fade
         href="/blog"
         data-gsap-hover="nav"
         className="inline-flex w-fit items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute transition-colors hover:text-accent"
@@ -20,15 +22,15 @@ export function PostHeader({
         ~/blog
       </Link>
 
-      <h1 className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.08] tracking-tight">
+      <h1 data-hero-title className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.08] tracking-tight">
         {meta.title}
       </h1>
 
-      <p className="max-w-[60ch] text-sm leading-relaxed text-ink-soft">
+      <p data-hero-intro className="max-w-[60ch] text-sm leading-relaxed text-ink-soft">
         {meta.description}
       </p>
 
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-mute">
+      <div data-hero-fade className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-mute">
         <time dateTime={meta.date}>
           {new Date(meta.date).toLocaleDateString("en-US", {
             year: "numeric",
@@ -56,6 +58,6 @@ export function PostHeader({
           </>
         )}
       </div>
-    </header>
+    </HeroScene>
   );
 }

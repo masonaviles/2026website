@@ -33,6 +33,7 @@ export default async function OsLayout({
         <div className="grid min-h-0 grid-cols-1 lg:grid-cols-[240px_1fr]">
           <Rail postCount={posts.length} />
           <main
+            data-os-scroller
             className="os-editor scrollbar-themed overflow-auto"
           >
             <div className="os-editor-content relative min-h-full px-4 py-5 sm:px-6 sm:py-6">

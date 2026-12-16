@@ -242,6 +242,21 @@ body::before {
   }
 }
 
+/* ---------- Labels ---------- */
+@utility label-caps {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* SplitText line masks: pad so descenders are not clipped during the rise. */
+.hero-line-mask {
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
 /* ---------- Focus ring ---------- */
 :focus-visible {
   outline: 2px solid var(--accent);

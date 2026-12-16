@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { AgentTrace } from "@/components/playground/AgentTrace";
+import { HeroScene } from "@/components/hero/HeroScene";
 
 export const metadata = {
   title: "Agent · tool use with a visible trace · mason.os",
@@ -11,8 +12,9 @@ export const metadata = {
 export default function AgentPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header data-gsap-route-item className="flex flex-col gap-3">
+      <HeroScene className="flex flex-col gap-3">
         <Link
+          data-hero-fade
           href="/playground"
           data-gsap-hover="nav"
           className="inline-flex w-fit items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute transition-colors hover:text-accent"
@@ -20,15 +22,15 @@ export default function AgentPage() {
           <ChevronLeft size={12} aria-hidden="true" />
           ~/playground
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">Agent, with its work shown.</h1>
-        <p className="max-w-[62ch] text-sm leading-relaxed text-ink-soft">
+        <h1 data-hero-title className="text-3xl font-bold tracking-tight">Agent, with its work shown.</h1>
+        <p data-hero-intro className="max-w-[62ch] text-sm leading-relaxed text-ink-soft">
           The chat demo next door makes one model call. This one runs a loop: the
           model picks tools, the tools run, their output goes back, repeat until it
           has an answer or hits the six-turn cap. Every call it makes is below —
           arguments, result, latency, tokens. Nothing is hidden, because the
           interesting part of an agent is what it decided to do.
         </p>
-      </header>
+      </HeroScene>
 
       <div data-gsap-card>
         <AgentTrace />

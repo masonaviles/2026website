@@ -5,34 +5,39 @@ import { Tagline } from "./Tagline";
 import { JsonBio } from "./JsonBio";
 import { IconLinks } from "./IconLinks";
 import { HeroCtas } from "./HeroCtas";
+import { HeroScene } from "./HeroScene";
 
 export function HeroPanel() {
   return (
-    <section className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]">
+    <HeroScene
+      as="section"
+      focus={{ x: 0.6, y: 0.14 }}
+      className="grid grid-cols-1 items-start gap-6 pb-7 pt-1 sm:gap-7 sm:pt-2 min-[1101px]:grid-cols-[1.4fr_1fr]"
+    >
       {/* Left column */}
       <div>
-        <div data-gsap-hero-item>
-          <Eyebrow text={profile.statusChip} />
-        </div>
-        <h1
-          data-gsap-hero-item
-          className="my-3 text-[clamp(30px,5.2vw,60px)] font-extrabold leading-[1.05] tracking-tight"
-        >
-          <span
-            className="bg-clip-text text-transparent"
-            style={{
-              backgroundImage:
-                "linear-gradient(110deg, var(--ink) 0%, var(--accent) 50%, var(--accent-2) 100%)",
-            }}
+        <div data-hero-scroll>
+          <div data-hero-fade>
+            <Eyebrow text={profile.statusChip} />
+          </div>
+          <h1
+            data-hero-title
+            className="my-3 text-[clamp(30px,5.2vw,60px)] font-extrabold leading-[1.05] tracking-tight"
           >
-            {profile.headline.line1}
-            <br />
-            {profile.headline.line2}
-          </span>
-          <Cursor />
-        </h1>
-        <div data-gsap-hero-item>
-          <Tagline source={profile.tagline} />
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(110deg, var(--ink) 0%, var(--accent) 50%, var(--accent-2) 100%)",
+              }}
+            >
+              {profile.headline.line1}
+            </span>
+            <Cursor />
+          </h1>
+          <div data-hero-intro>
+            <Tagline source={profile.tagline} />
+          </div>
         </div>
 
         <div className="my-6 grid max-w-[580px] grid-cols-1 gap-2 min-[701px]:grid-cols-2">
@@ -59,7 +64,7 @@ export function HeroPanel() {
             {profile.stack.map((group) => (
               <div
                 key={group.category}
-                data-gsap-hero-item
+                data-hero-fade
                 className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3"
               >
                 <span className="min-w-[80px] shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-mute">
@@ -82,11 +87,11 @@ export function HeroPanel() {
           </div>
         </div>
 
-        <div data-gsap-hero-item className="mb-5">
+        <div data-hero-fade className="mb-5">
           <HeroCtas />
         </div>
 
-        <div data-gsap-hero-item>
+        <div data-hero-fade>
           <IconLinks />
         </div>
       </div>
@@ -94,14 +99,14 @@ export function HeroPanel() {
       {/* Right column — stacks below the hero on mobile (single column),
           sits side-by-side at ≥1101px. */}
       <div className="flex flex-col gap-3.5">
-        <div data-gsap-hero-card data-gsap-hover="card">
+        <div data-hero-fade data-gsap-hover="card">
           <JsonBio />
         </div>
-        <div data-gsap-hero-card data-gsap-hover="card">
+        <div data-hero-fade data-gsap-hover="card">
           <AchievementsPanel allowReset />
         </div>
       </div>
-    </section>
+    </HeroScene>
   );
 }
 

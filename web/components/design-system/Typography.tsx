@@ -5,6 +5,7 @@ const SAMPLES = [
   { label: "body", className: "text-base leading-relaxed text-ink-soft" },
   { label: "small", className: "text-sm text-ink-soft" },
   { label: "mono caption", className: "font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute" },
+  { label: "label", className: "label-caps font-mono text-ink-mute" },
 ];
 
 export function Typography() {

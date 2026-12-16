@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Bug, FileText, MessageSquare, Wrench } from "lucide-react";
+import { HeroScene } from "@/components/hero/HeroScene";
+import { Label } from "@/components/design-system/Label";
 
 export const metadata = {
   title: "~/playground · mason.os",
@@ -45,11 +47,11 @@ const DEMOS = [
 export default function PlaygroundIndex() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header data-gsap-route-item>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+      <HeroScene>
+        <Label dot data-hero-fade className="font-mono text-ink-mute">
           ~/playground — {DEMOS.length} demos
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">
+        </Label>
+        <h1 data-hero-title className="mt-2 text-3xl font-bold tracking-tight">
           Real Claude, real React.
         </h1>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
@@ -58,7 +60,7 @@ export default function PlaygroundIndex() {
           One mini-game fixes broken React components live. All of it is real
           working code — no hand-waving.
         </p>
-      </header>
+      </HeroScene>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {DEMOS.map((d) => {

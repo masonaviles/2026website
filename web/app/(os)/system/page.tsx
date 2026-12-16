@@ -8,6 +8,8 @@ import { Tagline } from "@/components/hero/Tagline";
 import { JsonBio } from "@/components/hero/JsonBio";
 import { AchievementsPanel } from "@/components/achievements/AchievementsPanel";
 import { IconLinks } from "@/components/hero/IconLinks";
+import { HeroScene } from "@/components/hero/HeroScene";
+import { Label } from "@/components/design-system/Label";
 
 export const metadata = {
   title: "~/system · mason.os",
@@ -18,11 +20,11 @@ export const metadata = {
 export default function SystemPage() {
   return (
     <article className="flex flex-col gap-6 pb-8">
-      <header data-gsap-route-item>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+      <HeroScene>
+        <Label dot data-hero-fade className="font-mono text-ink-mute">
           ~/system — live
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">
+        </Label>
+        <h1 data-hero-title className="mt-2 text-3xl font-bold tracking-tight">
           Design system, in production.
         </h1>
         <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-ink-soft">
@@ -31,7 +33,7 @@ export default function SystemPage() {
           the home hero, the system is broken — that&apos;s the contract.
           Switch the theme in the topbar to see light/dark tokens swap.
         </p>
-      </header>
+      </HeroScene>
 
       <Section
         id="color"

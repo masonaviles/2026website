@@ -8,6 +8,8 @@ import {
 
 import { profile } from "@/lib/profile";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { HeroScene } from "@/components/hero/HeroScene";
+import { Label } from "@/components/design-system/Label";
 
 export const metadata = {
   title: "~/contact · mason.os",
@@ -21,17 +23,17 @@ const LINKEDIN_URL = "https://linkedin.com/in/masonaviles";
 export default function ContactPage() {
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header data-gsap-route-item>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+      <HeroScene>
+        <Label dot data-hero-fade className="font-mono text-ink-mute">
           ~/contact — drop me a line
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">Let&apos;s talk.</h1>
+        </Label>
+        <h1 data-hero-title className="mt-2 text-3xl font-bold tracking-tight">Let&apos;s talk.</h1>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
           I read every message myself and usually reply within a day or two.
           Whether it&apos;s a role, a project, or just to nerd out about
           email engineering — write away.
         </p>
-      </header>
+      </HeroScene>
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div data-gsap-card className="rounded-2xl border border-stroke bg-panel">

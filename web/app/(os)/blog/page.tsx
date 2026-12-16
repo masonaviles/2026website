@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Rss, Tag as TagIcon } from "lucide-react";
 import { getAllPosts, getAllTags } from "@/lib/blog";
+import { HeroScene } from "@/components/hero/HeroScene";
+import { Label } from "@/components/design-system/Label";
 
 export const metadata = {
   title: "~/blog · mason.os",
@@ -21,13 +23,14 @@ export default async function BlogIndex({
 
   return (
     <section className="flex flex-col gap-6 pb-8">
-      <header data-gsap-route-item className="flex flex-col gap-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+      <HeroScene className="flex flex-col gap-2">
+        <Label dot data-hero-fade className="font-mono text-ink-mute">
           ~/blog — {posts.length} {posts.length === 1 ? "post" : "posts"}
-        </p>
+        </Label>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-3xl font-bold tracking-tight">Notes from the editor.</h1>
+          <h1 data-hero-title className="text-3xl font-bold tracking-tight">Notes from the editor.</h1>
           <Link
+            data-hero-fade
             href="/feed.xml"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-mute transition-colors hover:text-accent"
             aria-label="RSS feed"
@@ -36,12 +39,12 @@ export default async function BlogIndex({
             rss
           </Link>
         </div>
-        <p className="max-w-[60ch] text-sm leading-relaxed text-ink-soft">
+        <p data-hero-intro className="max-w-[60ch] text-sm leading-relaxed text-ink-soft">
           Long-form posts on AI-augmented engineering, email infrastructure,
           design systems, and React performance from a dozen years of shipping.
           MDX in the repo — interactive demos run inline.
         </p>
-      </header>
+      </HeroScene>
 
       {tags.length > 0 && (
         <div data-gsap-route-item className="flex flex-wrap items-center gap-1.5">
